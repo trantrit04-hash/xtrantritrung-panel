@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XTRANTRITRUNG — Creator Panel</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--card:#151d31;--line:#26334f;--muted:#9aa8c2;--text:#edf3ff;--blue:#4f8cff;--cyan:#36d6c5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#182b50 0,transparent 34%),var(--bg);color:var(--text);font:15px system-ui,Arial}
+.wrap{max-width:1100px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.brand{font-weight:800;letter-spacing:.8px}.brand span{color:var(--cyan)}.tag{font-size:12px;color:#b9c8e2;border:1px solid var(--line);padding:7px 10px;border-radius:30px}
+h1{font-size:27px;margin:0 0 6px}p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}.card{background:linear-gradient(145deg,#19243b,#121a2b);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 12px 30px #0002}.metric{font-size:27px;font-weight:800;margin-top:9px}.small{font-size:12px;color:var(--muted)}.section{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.card h2{font-size:17px;margin:0 0 14px}.field{display:grid;gap:6px;margin:10px 0}label{font-size:13px;color:#c4d0e5}input{width:100%;background:#0d1526;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);outline:none}input:focus{border-color:var(--blue)}button{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:white;font-weight:700;cursor:pointer}button.secondary{background:#25324b}button.danger{background:#63303b}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600}.empty{text-align:center;color:var(--muted);padding:22px}.notice{margin-top:16px;padding:13px 15px;border:1px solid #65552b;background:#2a2415;color:#e8d9a6;border-radius:12px;font-size:13px;line-height:1.5}.foot{margin:22px 0 8px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:720px){.wrap{padding:15px}.grid{grid-template-columns:1fr}.section{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand">✦ <span>XTRANTRITRUNG</span> PANEL</div><div class="tag">CREATOR ANALYTICS · LOCAL DEMO</div></header>
+  <h1>Dashboard quản lý nội dung</h1><p>Theo dõi số liệu bài đăng do bạn tự nhập và quản lý trong trình duyệt.</p>
+  <div class="grid">
+    <div class="card"><div class="small">Tổng bài đăng</div><div class="metric" id="posts">0</div></div>
+    <div class="card"><div class="small">Tổng lượt thích đã ghi</div><div class="metric" id="likes">0</div></div>
+    <div class="card"><div class="small">Tổng lượt xem đã ghi</div><div class="metric" id="views">0</div></div>
+  </div>
+  <div class="section">
+    <section class="card">
+      <h2>Thêm dữ liệu bài đăng</h2>
+      <form id="entryForm">
+        <div class="field"><label for="title">Tên / mô tả bài đăng</label><input id="title" maxlength="80" placeholder="Ví dụ: Video gameplay ngày 28/12" required></div>
+        <div class="field"><label for="url">Link bài đăng (không bắt buộc)</label><input id="url" type="url" placeholder="https://www.tiktok.com/..."></div>
+        <div class="field"><label for="likesInput">Lượt thích hiển thị</label><input id="likesInput" type="number" min="0" step="1" value="0" required></div>
+        <div class="field"><label for="viewsInput">Lượt xem hiển thị</label><input id="viewsInput" type="number" min="0" step="1" value="0" required></div>
+        <div class="field"><label for="sharesInput">Lượt chia sẻ hiển thị</label><input id="sharesInput" type="number" min="0" step="1" value="0" required></div>
+        <button type="submit">＋ Lưu bài đăng</button>
+      </form>
+    </section>
+    <section class="card">
+      <h2>Thông tin panel</h2>
+      <p style="line-height:1.7">Đây là bảng theo dõi số liệu thủ công. Dữ liệu được lưu trên trình duyệt hiện tại, không gửi lên máy chủ.</p>
+      <div class="notice">Bản này chưa có hosting, tài khoản đăng nhập thật hoặc kết nối TikTok. Không nhập mật khẩu, cookie hay API key vào đây.</div>
+      <div class="actions"><button class="secondary" id="export">Xuất dữ liệu JSON</button><button class="danger" id="clear">Xóa toàn bộ dữ liệu</button></div>
+    </section>
+  </div>
+  <section class="card" style="margin-top:14px">
+    <h2>🔌 Khu vực tích hợp API</h2>
+    <p style="line-height:1.6">Dành cho API chính thức hoặc dịch vụ mà bạn được phép sử dụng. Bản HTML này chỉ lưu tên tích hợp và URL; chưa gửi yêu cầu API và không lưu API key.</p>
+    <form id="integrationForm" style="margin-top:12px">
+      <div class="field"><label for="provider">Tên dịch vụ / nhà cung cấp</label><input id="provider" maxlength="60" placeholder="Ví dụ: TikTok for Developers" required></div>
+      <div class="field"><label for="endpoint">API Base URL / tài liệu endpoint</label><input id="endpoint" type="url" placeholder="https://api.example.com/v1" required></div>
+      <div class="field"><label for="authType">Kiểu xác thực (ghi chú)</label><input id="authType" maxlength="60" placeholder="Ví dụ: OAuth 2.0 / API key"></div>
+      <button type="submit">＋ Thêm tích hợp</button>
+    </form>
+    <div class="notice">Bảo mật: Không dán token, cookie, mật khẩu hoặc API key vào bản demo này. Để kết nối thật cần backend HTTPS, lưu bí mật ở phía máy chủ và chỉ dùng API chính thức/được cấp quyền. Không hỗ trợ endpoint riêng tư hoặc thao tác tăng tương tác giả.</div>
+    <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Dịch vụ</th><th>API URL</th><th>Xác thực</th><th></th></tr></thead><tbody id="integrations"><tr><td colspan="4" class="empty">Chưa thêm tích hợp nào.</td></tr></tbody></table></div>
+  </section>
+  <section class="card" style="margin-top:14px">
+    <h2>Danh sách bài đăng</h2>
+    <div class="tablewrap"><table><thead><tr><th>Bài đăng</th><th>Likes</th><th>Views</th><th>Shares</th><th></th></tr></thead><tbody id="rows"><tr><td colspan="5" class="empty">Chưa có dữ liệu. Hãy thêm bài đăng ở trên.</td></tr></tbody></table></div>
+  </section>
+  <div class="foot">XTRANTRITRUNG · Creator Panel · Bản chạy cục bộ</div>
+</div>
+<script>
+const KEY='xtrantritrung_creator_panel_v1';
+const INTKEY='xtrantritrung_integrations_v1';
+let items=[];try{items=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){items=[]}
+let integrations=[];try{integrations=JSON.parse(localStorage.getItem(INTKEY)||'[]')}catch(e){integrations=[]}
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n||0).toLocaleString('vi-VN');
+function save(){localStorage.setItem(KEY,JSON.stringify(items));render()}
+function render(){
+ $('posts').textContent=fmt(items.length);
+ $('likes').textContent=fmt(items.reduce((a,x)=>a+Number(x.likes),0));
+ $('views').textContent=fmt(items.reduce((a,x)=>a+Number(x.views),0));
+ $('rows').innerHTML='';
+ const itbody=$('integrations'); itbody.innerHTML='';
+ if(!integrations.length){itbody.innerHTML='<tr><td colspan="4" class="empty">Chưa thêm tích hợp nào.</td></tr>';}
+ integrations.forEach((x,i)=>{
+  const tr=document.createElement('tr');
+  [x.provider,x.endpoint,x.authType||'—'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});
+  const td=document.createElement('td'),b=document.createElement('button');b.className='danger';b.textContent='Xóa';b.addEventListener('click',()=>{integrations.splice(i,1);localStorage.setItem(INTKEY,JSON.stringify(integrations));render()});td.append(b);tr.append(td);itbody.append(tr);
+ });
+ if(!items.length){$('rows').innerHTML='<tr><td colspan="5" class="empty">Chưa có dữ liệu. Hãy thêm bài đăng ở trên.</td></tr>';return}
+ items.forEach((x,i)=>{
+  const tr=document.createElement('tr');
+  const name=document.createElement('td');name.textContent=x.title;
+  if(x.url){const a=document.createElement('a');a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Mở link';a.style.color='#7eafff';name.append(document.createElement('br'),a)}
+  tr.append(name);
+  ['likes','views','shares'].forEach(k=>{const td=document.createElement('td');td.textContent=fmt(x[k]);tr.append(td)});
+  const td=document.createElement('td'),b=document.createElement('button');b.className='danger';b.textContent='Xóa';b.addEventListener('click',()=>{items.splice(i,1);save()});td.append(b);tr.append(td);$('rows').append(tr);
+ });
+}
+$('integrationForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const endpoint=$('endpoint').value.trim();
+ try{const u=new URL(endpoint);if(!['http:','https:'].includes(u.protocol))throw new Error();}
+ catch(err){alert('Vui lòng nhập URL http:// hoặc https:// hợp lệ.');return}
+ integrations.push({provider:$('provider').value.trim(),endpoint,authType:$('authType').value.trim()});
+ localStorage.setItem(INTKEY,JSON.stringify(integrations));
+ e.target.reset();render();
+});
+$('entryForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const url=$('url').value.trim();
+ if(url&&!/^https?:\/\//i.test(url)){alert('Link phải bắt đầu bằng http:// hoặc https://');return}
+ items.unshift({title:$('title').value.trim(),url,likes:Number($('likesInput').value),views:Number($('viewsInput').value),shares:Number($('sharesInput').value),created:new Date().toISOString()});
+ save();e.target.reset();$('likesInput').value=0;$('viewsInput').value=0;$('sharesInput').value=0;
+});
+$('clear').addEventListener('click',()=>{if(confirm('Xóa toàn bộ dữ liệu đã lưu trên trình duyệt này?')){items=[];save()}});
+$('export').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='xtrantritrung-data.json';a.click();URL.revokeObjectURL(a.href);
+});
+render();
+</script>
+</body></html>
